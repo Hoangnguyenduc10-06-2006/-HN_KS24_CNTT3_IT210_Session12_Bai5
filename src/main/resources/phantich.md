@@ -1,0 +1,3 @@
+-sai url
+-để nhầm thư mục
+-đặt sai vị trí ảnh

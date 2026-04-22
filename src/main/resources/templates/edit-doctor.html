@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Cập nhật bác sĩ</title>
+  <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+  <h2>Cập nhật thông tin bác sĩ</h2>
+  <form th:action="@{/doctors/edit/{id}(id=${doctor.id})}" method="post">
+    <input type="hidden" name="id" th:value="${doctor.id}">
+    <div class="form-group">
+      <label>Họ tên</label>
+      <input type="text" name="fullName"
+             class="form-control" th:value="${doctor.fullName}">
+    </div>
+    <div class="form-group">
+      <label>Chuyên khoa</label>
+      <input type="text" name="specialty"
+             class="form-control" th:value="${doctor.specialty}">
+    </div>
+    <div class="form-group">
+      <label>Số điện thoại</label>
+      <input type="text" name="phone"
+             class="form-control" th:value="${doctor.phone}">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email"
+             class="form-control" th:value="${doctor.email}">
+    </div>
+    <div class="form-group">
+      <label>Tên file ảnh</label>
+      <input type="text" name="avatar"
+             class="form-control" th:value="${doctor.avatar}">
+    </div>
+    <button type="submit" class="btn btn-warning">Cập nhật</button>
+    <a th:href="@{/doctors}" class="btn btn-secondary">Hủy</a>
+  </form>
+</div>
+</body>
+</html>

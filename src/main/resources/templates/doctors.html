@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách bác sĩ</title>
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <h2 th:text="${hospitalName}"></h2>
+
+    <!-- Tìm kiếm -->
+    <form th:action="@{/doctors/search}" method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="phone"
+                   class="form-control" placeholder="Nhập số điện thoại...">
+            <button class="btn btn-primary">Tìm kiếm</button>
+        </div>
+    </form>
+
+    <a th:href="@{/doctors/add}" class="btn btn-success mb-3">+ Thêm bác sĩ</a>
+
+    <!-- Bảng danh sách -->
+    <table class="table table-bordered">
+        <thead class="thead-dark">
+        <tr>
+            <th>Mã</th>
+            <th>Ảnh</th>
+            <th>Họ tên</th>
+            <th>Chuyên khoa</th>
+            <th>Điện thoại</th>
+            <th>Email</th>
+            <th>Hành động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="doc : ${doctors}">
+            <td th:text="${doc.id}"></td>
+            <td>
+                <img th:src="@{/images/{img}(img=${doc.avatar})}"
+                     width="60" height="60"
+                     style="border-radius:50%">
+            </td>
+            <td th:text="${doc.fullName}"></td>
+            <td th:text="${doc.specialty}"></td>
+            <td th:text="${doc.phone}"></td>
+            <td th:text="${doc.email}"></td>
+            <td>
+                <a th:href="@{/doctors/edit/{id}(id=${doc.id})}"
+                   class="btn btn-warning btn-sm">Sửa</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
